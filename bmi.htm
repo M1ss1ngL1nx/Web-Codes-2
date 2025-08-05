@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI CALCULATOR</title>
+  <style>
+    body {
+      background: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .input {
+      background: white;
+      display: inline-block;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input, select, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 80%;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff85c1;
+    }
+  </style>
+</head>
+<body>
+  <div class="input">
+    <form id="bmiForm">
+      <h2>BMI CALCULATOR</h2>
+      <input type="text" class="fnom" placeholder="Please enter your first name..." required><br>
+      <input type="text" class="lnom" placeholder="Please enter your last name..." required><br>
+      <input type="number" class="whey" placeholder="Input WEIGHT in kg..." required><br>
+      <input type="number" class="hey" placeholder="Input HEIGHT in cm..." required><br>
+      <select class="unit">
+        <option value="cm">Centimetres</option>
+      </select><br>
+      <button type="submit" class="calc">CALCULATE</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('bmiForm').addEventListener('submit', function(e) {
+      e.preventDefault(); 
+
+      const firstName = document.querySelector('.fnom').value;
+      const lastName = document.querySelector('.lnom').value;
+      const weight = parseFloat(document.querySelector('.whey').value);
+      const heightCm = parseFloat(document.querySelector('.hey').value);
+      const unit = document.querySelector('.unit').value;
+
+      if (unit !== "cm") {
+        alert("Only cm input is supported at the moment.");
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = (weight / (heightM * heightM)).toFixed(2);
+      let category = "";
+
+      if (bmi < 18.5) {
+        category = "Underweight";
+      } else if (bmi >= 18.5 && bmi <= 24.9) {
+        category = "Normal weight";
+      } else if (bmi >= 25 && bmi <= 29.9) {
+        category = "Overweight";
+      } else {
+        category = "Obese";
+      }
+
+      const message = `${firstName} ${lastName}, your Body Mass Index (BMI) is ${bmi}.\nYou are classified as: ${category}.`;
+
+      alert(message);
+    });
+  </script>
+</body>
+</html>
